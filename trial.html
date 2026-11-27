@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QanT Techno - Key Trial Gratis 6 Jam</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1A0B2E; color: #fff; font-family: Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; }
+  .card { width: 100%; max-width: 480px; background: #2A1248; border: 2px solid #FFD700; border-radius: 16px; padding: 24px 20px; text-align: center; }
+  h1 { color: #FF4FD8; font-size: 26px; margin-bottom: 4px; }
+  h1 span { color: #00E5FF; }
+  .sub { color: #BEAAD7; font-size: 14px; margin-bottom: 18px; }
+  .steps { text-align: left; background: #3A1C60; border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; font-size: 14px; line-height: 1.7; color: #E8DCF5; }
+  .steps b { color: #FFD700; }
+  button { width: 100%; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+  button:disabled { background: #5A3C82 !important; color: #BEAAD7 !important; cursor: not-allowed; }
+  #moneyBtn { background: #FF9500; color: #fff; }
+  #moneyBtn.done { background: #00AA5A; }
+  #revealBtn { background: #FF4FD8; color: #fff; }
+  #keyBox { display: none; margin-top: 16px; background: #1A0B2E; border: 2px dashed #FFD700; border-radius: 12px; padding: 16px; }
+  #keyText { font-size: 22px; font-weight: bold; color: #FFD700; letter-spacing: 1px; word-break: break-all; }
+  #copyBtn { background: #00AA5A; color: #fff; margin-top: 12px; }
+  .note { margin-top: 16px; font-size: 12px; color: #BEAAD7; line-height: 1.6; }
+  .ad { width: 100%; max-width: 480px; margin-top: 16px; background: #2A1248; border: 1px dashed #5A3C82; border-radius: 12px; padding: 16px; text-align: center; color: #BEAAD7; font-size: 12px; }
+  #adblockWarn { display: none; width: 100%; max-width: 480px; background: #5A1020; border: 2px solid #FF5050; border-radius: 12px; padding: 18px; text-align: center; margin-bottom: 16px; }
+  #adblockWarn h2 { color: #FF5050; font-size: 18px; margin-bottom: 8px; }
+  #adblockWarn p { font-size: 13px; color: #FFD0D0; line-height: 1.6; margin-bottom: 12px; }
+  #adblockWarn button { background: #FF5050; color: #fff; }
+  /* TEMPAT IKLAN: ganti isi div .ad di atas dengan kode iklan (misal Google AdSense) */
+</style>
+</head>
+<body>
+  <div id="adblockWarn">
+    <h2>AdBlock Terdeteksi!</h2>
+    <p>Halaman ini gratis karena didukung iklan. Matikan AdBlock / whitelist halaman ini dulu, lalu klik tombol di bawah untuk lanjut mendapatkan key trial.</p>
+    <button onclick="checkAdBlock(true)">Saya Sudah Matikan AdBlock — Cek Lagi</button>
+  </div>
+  <div class="card">
+    <h1>QanT <span>Techno</span></h1>
+    <p class="sub">Key Trial Gratis — Premium 6 Jam</p>
+    <div class="steps">
+      <b>Cara dapat key:</b><br>
+      <b>1.</b> Matikan AdBlock (wajib — kalau aktif, key tidak akan muncul).<br>
+      <b>2.</b> Klik tombol oranye di bawah (link pendukung kami) — tunggu sampai selesai, lalu kembali ke sini.<br>
+      <b>3.</b> Klik "Tampilkan Key Trial Gratis", tunggu hitung mundur, lalu salin key-nya.<br>
+      <b>4.</b> Buka Roblox, jalankan script QanT, tempel key di jendela key lalu Aktifkan.<br>
+      Premium aktif 6 jam per device. Setelah habis, balik ke web ini lagi untuk key baru.
+    </div>
+    <button id="moneyBtn" onclick="clickMoneyLink()">Langkah 1: Klik Link Pendukung (Dukung Kami)</button>
+    <button id="revealBtn" onclick="startCountdown()" disabled>Langkah 2: Tampilkan Key Trial Gratis</button>
+    <div id="keyBox">
+      <div id="keyText">...</div>
+      <button id="copyBtn" onclick="copyKey()">Salin Key</button>
+    </div>
+    <p class="note">Key trial berlaku 6 jam per device, dihitung dari pemakaian pertama di device kamu. 1 IP hanya bisa pegang 1 key aktif — kalau minta lagi selagi key masih aktif, yang muncul key yang sama. Key yang diambil tapi tidak dipakai dalam 10 menit akan hangus; ambil key baru lagi di sini. Trial bebas, tanpa batas waktu tunggu.</p>
+  </div>
+  <div class="ad">
+    <!-- TEMPAT IKLAN -->
+    <!-- Ganti bagian ini dengan kode iklan kamu (misal Google AdSense). -->
+    <!-- Kalau pakai Linkvertise, kamu tidak perlu bagian ini: cukup buat link Linkvertise ke halaman ini. -->
+    Iklan
+  </div>
+  <script>
+    // ============ GANTI LINK INI dengan link penghasil uang kamu (misal Linkvertise) ============
+    var MONEY_LINK_URL = "https://link-hub.net/10972752/lXvIJyUVPaPr";
+    // ============ GANTI URL INI dengan URL Cloudflare Worker kamu (setelah deploy worker.js) ============
+    var WORKER_URL = "https://qant-key-server.srae3494.workers.dev";
+    // ============================================================================================
+
+    // Key trial didapat dari SERVER (Cloudflare Worker), bukan dibuat di web ini.
+    // Jadi tidak ada rahasia di web/script yang bisa dibaca orang untuk membuat key sendiri.
+    // Server yang mencatat pemakaian trial per device (hapus file lokal tidak bisa reset).
+    function fetchTrialKey() {
+      return fetch(WORKER_URL + "/trial").then(function(res) {
+        if (!res.ok) throw new Error("Server trial tidak bisa dihubungi (" + res.status + ")");
+        return res.json();
+      }).then(function(data) {
+        if (!data.key) throw new Error(data.error || "Server tidak memberi key");
+        return data.key;
+      });
+    }
+
+    // ============ Deteksi AdBlock ============
+    // AdBlock menyembunyikan/menghapus elemen yang punya class/nama terkait iklan.
+    // Kita pasang "umpan" (bait) lalu cek apakah umpan itu disembunyikan.
+    var adBlockDetected = false;
+    function detectAdBlock() {
+      var bait = document.createElement('div');
+      bait.className = 'adsbox ad-banner adsbygoogle advertisement ad-container';
+      bait.id = 'ad-bait-check';
+      bait.style.cssText = 'width:1px;height:1px;position:absolute;left:-9999px;top:-9999px;';
+      document.body.appendChild(bait);
+      var blocked = false;
+      try {
+        var style = window.getComputedStyle(bait);
+        if (bait.offsetHeight === 0 || style.display === 'none' || style.visibility === 'hidden') blocked = true;
+        // Beberapa AdBlock menghapus elemennya langsung
+        if (!document.getElementById('ad-bait-check')) blocked = true;
+      } catch (e) { blocked = false; }
+      if (bait.parentNode) bait.parentNode.removeChild(bait);
+      return blocked;
+    }
+    function checkAdBlock(fromButton) {
+      adBlockDetected = detectAdBlock();
+      var warn = document.getElementById('adblockWarn');
+      var moneyBtn = document.getElementById('moneyBtn');
+      var revealBtn = document.getElementById('revealBtn');
+      if (adBlockDetected) {
+        warn.style.display = 'block';
+        moneyBtn.disabled = true;
+        revealBtn.disabled = true;
+      } else {
+        warn.style.display = 'none';
+        moneyBtn.disabled = false;
+        // Tombol reveal tetap terkunci sampai link pendukung diklik
+        if (!moneyClicked) revealBtn.disabled = true;
+        if (fromButton) alert('AdBlock tidak terdeteksi. Silakan lanjut!');
+      }
+      return adBlockDetected;
+    }
+
+    // ============ Langkah 1: klik link penghasil uang ============
+    var moneyClicked = false;
+    function clickMoneyLink() {
+      if (adBlockDetected) { checkAdBlock(false); return; }
+      window.open(MONEY_LINK_URL, '_blank');
+      moneyClicked = true;
+      var btn = document.getElementById('moneyBtn');
+      btn.textContent = 'Link Sudah Diklik — Kembali ke Sini, Lalu Lanjut ke Langkah 2';
+      btn.classList.add('done');
+      // Beri jeda 5 detik (biar halaman link sempat terbuka/dilihat) sebelum key bisa ditampilkan
+      var revealBtn = document.getElementById('revealBtn');
+      revealBtn.disabled = true;
+      var n = 5;
+      revealBtn.textContent = 'Langkah 2: Tampilkan Key Trial Gratis (tunggu ' + n + ' detik...)';
+      var t = setInterval(function() {
+        n--;
+        if (n <= 0) {
+          clearInterval(t);
+          revealBtn.disabled = false;
+          revealBtn.textContent = 'Langkah 2: Tampilkan Key Trial Gratis';
+        } else {
+          revealBtn.textContent = 'Langkah 2: Tampilkan Key Trial Gratis (tunggu ' + n + ' detik...)';
+        }
+      }, 1000);
+    }
+
+    // ============ Langkah 2: tampilkan key (hitung mundur 5 detik, lalu ambil key dari server) ============
+    function startCountdown() {
+      if (adBlockDetected) { checkAdBlock(false); return; }
+      if (!moneyClicked) { alert('Klik dulu link pendukung di Langkah 1!'); return; }
+      var btn = document.getElementById('revealBtn');
+      var n = 5;
+      btn.disabled = true;
+      btn.textContent = 'Tunggu ' + n + ' detik...';
+      var t = setInterval(function() {
+        n--;
+        if (n <= 0) {
+          clearInterval(t);
+          btn.textContent = 'Meminta key dari server...';
+          fetchTrialKey().then(function(key) {
+            btn.style.display = 'none';
+            document.getElementById('moneyBtn').style.display = 'none';
+            document.getElementById('keyText').textContent = key;
+            document.getElementById('keyBox').style.display = 'block';
+          }).catch(function(err) {
+            btn.disabled = false;
+            btn.textContent = 'Langkah 2: Tampilkan Key Trial Gratis';
+            alert('Gagal dapat key: ' + err.message + ' Coba lagi sebentar.');
+          });
+        } else {
+          btn.textContent = 'Tunggu ' + n + ' detik...';
+        }
+      }, 1000);
+    }
+    function copyKey() {
+      var key = document.getElementById('keyText').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(key).then(function() {
+          document.getElementById('copyBtn').textContent = 'Key Disalin!';
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = key; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        document.getElementById('copyBtn').textContent = 'Key Disalin!';
+      }
+    }
+    // Cek AdBlock saat halaman dimuat (beri jeda 600ms supaya AdBlock sempat bekerja)
+    window.addEventListener('load', function() {
+      setTimeout(function() { checkAdBlock(false); }, 600);
+    });
+  </script>
+</body>
+</html>
